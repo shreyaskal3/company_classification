@@ -1,0 +1,7 @@
+{
+  "wikidata_search_limit": 5,
+  "review_threshold": 0.65,
+  "high_confidence_threshold": 0.85,
+  "medium_confidence_threshold": 0.5,
+  "cache_ttl_seconds": 604800
+}

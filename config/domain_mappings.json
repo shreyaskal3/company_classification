@@ -1,0 +1,125 @@
+{
+  "industry_mappings": [
+    {
+      "match_terms": [
+        "software company",
+        "software",
+        "saas",
+        "software publisher",
+        "cloud computing"
+      ],
+      "business_domains": ["software", "saas"]
+    },
+    {
+      "match_terms": [
+        "insurance company",
+        "insurance",
+        "life insurance",
+        "general insurance"
+      ],
+      "business_domains": ["insurance"]
+    },
+    {
+      "match_terms": ["bank", "banking", "commercial bank", "investment bank"],
+      "business_domains": ["banking"]
+    },
+    {
+      "match_terms": [
+        "peer-to-peer lending company",
+        "peer-to-peer lending",
+        "lending",
+        "credit",
+        "fintech",
+        "financial technology"
+      ],
+      "business_domains": ["financial services", "lending", "fintech"]
+    },
+    {
+      "match_terms": ["university", "college", "higher education institution", "education"],
+      "business_domains": ["education"]
+    },
+    {
+      "match_terms": ["government agency", "public authority", "ministry", "department"],
+      "business_domains": ["government"]
+    },
+    {
+      "match_terms": ["real estate company", "property", "real estate", "property developer"],
+      "business_domains": ["property"]
+    },
+    {
+      "match_terms": ["retail company", "retailer", "e-commerce", "supermarket", "store"],
+      "business_domains": ["retail"]
+    },
+    {
+      "match_terms": ["telecommunications", "telecommunications company", "mobile network operator"],
+      "business_domains": ["telecom"]
+    },
+    {
+      "match_terms": ["airline", "aviation", "air carrier"],
+      "business_domains": ["travel"]
+    }
+  ],
+  "summary_keyword_mappings": [
+    {
+      "match_terms": ["fintech", "lending", "loan", "credit", "payments"],
+      "business_domains": ["financial services", "lending", "fintech"]
+    },
+    {
+      "match_terms": ["insurance", "policyholder", "insurer"],
+      "business_domains": ["insurance"]
+    },
+    {
+      "match_terms": ["software", "design platform", "application software", "cloud platform", "artificial intelligence", "ai solutions", "enterprise ai"],
+      "business_domains": ["software", "saas"]
+    },
+    {
+      "match_terms": ["bank", "banking", "financial institution"],
+      "business_domains": ["banking"]
+    },
+    {
+      "match_terms": ["university", "school", "education"],
+      "business_domains": ["education"]
+    },
+    {
+      "match_terms": ["government", "ministry", "agency", "department"],
+      "business_domains": ["government"]
+    },
+    {
+      "match_terms": ["retail", "retailer", "store", "consumer goods"],
+      "business_domains": ["retail"]
+    },
+    {
+      "match_terms": ["telecommunications", "mobile network", "broadband", "telecom"],
+      "business_domains": ["telecom"]
+    },
+    {
+      "match_terms": ["airline", "air travel", "air carrier"],
+      "business_domains": ["travel"]
+    }
+  ],
+  "description_keywords": [
+    "company",
+    "business",
+    "financial",
+    "insurance",
+    "software",
+    "technology",
+    "bank",
+    "lending",
+    "retail",
+    "telecommunications",
+    "government",
+    "education",
+    "airline"
+  ],
+  "weights": {
+    "exact_label_match": 0.28,
+    "alias_overlap": 0.14,
+    "fuzzy_label_match": 0.22,
+    "description_relevance": 0.10,
+    "country_consistency": 0.10,
+    "website_consistency": 0.10,
+    "industry_presence": 0.03,
+    "website_presence": 0.03
+  }
+}
