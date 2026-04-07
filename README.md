@@ -311,6 +311,19 @@ Important settings:
 - `ENTITY_CATEGORY_API_REQUEST_TIMEOUT_SECONDS`
 - `ENTITY_CATEGORY_API_RETRY_ATTEMPTS`
 - `ENTITY_CATEGORY_API_REVIEW_THRESHOLD`
+- `ENTITY_CATEGORY_API_USER_AGENT`
+- `ENTITY_CATEGORY_API_CONTACT_EMAIL`
+
+If you are calling Wikidata from notebooks, Colab, or other hosted environments and see `403 Forbidden`, set a descriptive user agent before importing the package:
+
+```python
+import os
+
+os.environ["ENTITY_CATEGORY_API_USER_AGENT"] = (
+    "entity-category-api/0.1.0 (+https://github.com/shreyaskal3/company_classification)"
+)
+os.environ["ENTITY_CATEGORY_API_CONTACT_EMAIL"] = "you@example.com"
+```
 
 ## Docker
 

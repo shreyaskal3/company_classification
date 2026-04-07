@@ -235,6 +235,8 @@ def test_settings(tmp_path: Path) -> Settings:
         host="127.0.0.1",
         port=8000,
         log_level="INFO",
+        user_agent="entity-category-api-test/0.1.0",
+        contact_email=None,
         cache_path=tmp_path / "cache.sqlite3",
         unresolved_log_path=tmp_path / "unresolved.jsonl",
         request_timeout_seconds=1.0,

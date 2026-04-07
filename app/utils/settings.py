@@ -34,6 +34,8 @@ class Settings:
     host: str
     port: int
     log_level: str
+    user_agent: str
+    contact_email: str | None
     cache_path: Path
     unresolved_log_path: Path
     request_timeout_seconds: float
@@ -74,6 +76,11 @@ def get_settings() -> Settings:
         host=os.getenv("ENTITY_CATEGORY_API_HOST", "0.0.0.0"),
         port=int(os.getenv("ENTITY_CATEGORY_API_PORT", "8000")),
         log_level=os.getenv("ENTITY_CATEGORY_API_LOG_LEVEL", "INFO"),
+        user_agent=os.getenv(
+            "ENTITY_CATEGORY_API_USER_AGENT",
+            "entity-category-api/0.1.0 (+https://github.com/shreyaskal3/company_classification)",
+        ),
+        contact_email=os.getenv("ENTITY_CATEGORY_API_CONTACT_EMAIL"),
         cache_path=cache_path,
         unresolved_log_path=unresolved_log_path,
         request_timeout_seconds=float(
