@@ -7,6 +7,7 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY app ./app
+COPY entity_category_api ./entity_category_api
 COPY config ./config
 COPY scripts ./scripts
 

@@ -16,6 +16,14 @@ dependencies = [
   "uvicorn[standard]>=0.30.0,<1.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/shreyaskal3/company_classification"
+Repository = "https://github.com/shreyaskal3/company_classification"
+
+[project.scripts]
+entity-category-api-server = "entity_category_api.cli:run_server"
+entity-category-api-resolve = "entity_category_api.cli:run_resolve"
+
 [project.optional-dependencies]
 dev = [
   "pytest>=8.2.0,<9.0.0",
@@ -23,10 +31,11 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["app*", "entity_category_api*"]
 
 [tool.setuptools.package-data]
 app = ["py.typed"]
+entity_category_api = ["py.typed", "resources/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

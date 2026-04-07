@@ -6,12 +6,20 @@ import json
 import os
 from dataclasses import dataclass
 from functools import lru_cache
+from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT_DIR / "config"
+DEFAULT_STATE_DIR = Path.home() / ".cache" / "entity-category-api"
+
+
+def _default_resource_dir() -> Path:
+    """Return the installed package resource directory."""
+
+    return Path(str(files("entity_category_api.resources")))
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -43,19 +51,22 @@ class Settings:
 def get_settings() -> Settings:
     """Create and cache validated settings."""
 
-    resolver_config_path = CONFIG_DIR / "resolver_config.json"
+    resource_dir = _default_resource_dir()
+    resolver_config_path = resource_dir / "resolver_config.json"
+    if not resolver_config_path.exists():
+        resolver_config_path = CONFIG_DIR / "resolver_config.json"
     resolver_config = _read_json(resolver_config_path)
 
     cache_path = Path(
         os.getenv(
             "ENTITY_CATEGORY_API_CACHE_PATH",
-            str(ROOT_DIR / ".cache" / "entity_category_api.sqlite3"),
+            str(DEFAULT_STATE_DIR / "entity_category_api.sqlite3"),
         )
     )
     unresolved_log_path = Path(
         os.getenv(
             "ENTITY_CATEGORY_API_UNRESOLVED_LOG_PATH",
-            str(ROOT_DIR / "unresolved_logs" / "unresolved_entities.jsonl"),
+            str(DEFAULT_STATE_DIR / "unresolved_entities.jsonl"),
         )
     )
 
@@ -86,6 +97,10 @@ def get_settings() -> Settings:
         medium_confidence_threshold=float(
             resolver_config["medium_confidence_threshold"]
         ),
-        domain_mapping_path=CONFIG_DIR / "domain_mappings.json",
+        domain_mapping_path=(
+            resource_dir / "domain_mappings.json"
+            if (resource_dir / "domain_mappings.json").exists()
+            else CONFIG_DIR / "domain_mappings.json"
+        ),
         resolver_config_path=resolver_config_path,
     )

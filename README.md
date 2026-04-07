@@ -1,6 +1,65 @@
 # entity-category-api
 
-`entity-category-api` is a FastAPI service that resolves company or entity names into normalized business categories using Wikidata as the primary source and Wikipedia as a review-oriented fallback.
+`entity-category-api` is a FastAPI service and installable Python package that resolves company or entity names into normalized business categories using Wikidata as the primary source and Wikipedia as a review-oriented fallback.
+
+## Install As A Package
+
+From PyPI-compatible packaging metadata:
+
+```bash
+pip install .
+```
+
+Or directly from GitHub:
+
+```bash
+pip install git+https://github.com/shreyaskal3/company_classification.git
+```
+
+After installation, you can use either the Python API or the bundled CLI.
+
+### Python usage
+
+```python
+from entity_category_api import resolve_entity
+
+result = resolve_entity(
+    "Funding Circle",
+    country_hint="GB",
+    website_hint="https://www.fundingcircle.com",
+)
+
+print(result.normalized_entity_name)
+print(result.business_domain)
+```
+
+For longer-lived processes, reuse a resolver instance:
+
+```python
+from entity_category_api import create_resolver, DomainClassificationRequest
+
+resolver = create_resolver()
+response = resolver.classify_domain(
+    DomainClassificationRequest(
+        industries=["software company"],
+        description="Enterprise AI platform",
+    )
+)
+```
+
+### CLI usage
+
+Resolve one entity:
+
+```bash
+entity-category-api-resolve "Arya ai" --country-hint IN --website-hint arya.ai
+```
+
+Run the API server:
+
+```bash
+entity-category-api-server
+```
 
 ## What It Returns
 
@@ -33,6 +92,8 @@ The service follows a staged resolution pipeline:
    Maps raw Wikidata industries and textual fallback hints into normalized `business_domain` values.
 5. `app/services/cache.py`
    Caches search responses, entity details, and resolved outputs in SQLite.
+6. `entity_category_api/`
+   Exposes the public package namespace, package resources, and CLI entrypoints.
 
 ## Project Layout
 
@@ -47,6 +108,7 @@ app/
   utils/
 config/
 docker/
+entity_category_api/
 scripts/
 tests/
 ```
@@ -213,6 +275,30 @@ pip install -e '.[dev]'
 cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+## One-Time GitHub Packaging Setup
+
+The repo now includes a GitHub Actions workflow at [package.yml](/Users/shreyaskale/Afolder/github/company_classification/.github/workflows/package.yml) that:
+
+- runs tests on every push and pull request
+- builds a wheel and source distribution on pushes to `main`
+- publishes to PyPI when you push a version tag like `v0.1.1`
+- can also publish manually from the GitHub Actions UI
+
+One-time setup:
+
+1. Create a PyPI API token.
+2. In GitHub, add a repository secret named `PYPI_API_TOKEN`.
+3. Optionally create a GitHub environment named `pypi` if you want approval controls.
+
+Release flow after that:
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+That tag will trigger the publish job automatically.
 
 ## Environment Variables
 
